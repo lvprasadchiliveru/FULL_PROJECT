@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router';
-import { GraduationCap, Mail, Lock, LogIn } from 'lucide-react';
+import { GraduationCap, Mail, Lock, LogIn, AlertCircle, Loader2 } from 'lucide-react';
+
+const API_BASE = 'http://localhost:2026';
 
 export function Login() {
   const navigate = useNavigate();
@@ -10,14 +12,47 @@ export function Login() {
     password: '',
     role: 'student'
   });
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError('');
+    setLoading(true);
 
-    if (formData.role === 'admin') {
-      navigate('/admin');
-    } else {
-      navigate('/student');
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: formData.email,
+          password: formData.password,
+          role: formData.role
+        })
+      });
+
+      if (!res.ok) {
+        const msg = await res.text();
+        setError(msg || 'Invalid email or password.');
+        setLoading(false);
+        return;
+      }
+
+      const data = await res.json();
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('role', data.role);
+      localStorage.setItem('name', data.name);
+      localStorage.setItem('userId', String(data.userId));
+
+      if (data.role === 'ADMIN') {
+        navigate('/admin');
+      } else {
+        navigate('/student');
+      }
+    } catch {
+      setError('Cannot reach the server. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -124,13 +159,22 @@ export function Login() {
             </a>
           </div>
 
+          {/* Error Message */}
+          {error && (
+            <div className="flex items-center gap-2 bg-red-500/20 border border-red-400/40 rounded-xl px-4 py-3 text-red-100 text-sm">
+              <AlertCircle size={16} className="shrink-0" />
+              {error}
+            </div>
+          )}
+
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium hover:shadow-lg hover:shadow-blue-500/40 transition-all flex items-center justify-center gap-2"
+            disabled={loading}
+            className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium hover:shadow-lg hover:shadow-blue-500/40 transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            <LogIn size={20} />
-            Login
+            {loading ? <Loader2 size={20} className="animate-spin" /> : <LogIn size={20} />}
+            {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
 

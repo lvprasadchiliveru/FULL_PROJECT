@@ -9,11 +9,11 @@ app.use(express.json());
 
 // MySQL connection pool
 const pool = mysql.createPool({
-  host: 'localhost',
-  port: 3306,
-  database: 'lms_project',
-  user: 'root',
-  password: 'Prasad@2006',
+  host: process.env.DB_HOST || 'localhost',
+  port: process.env.DB_PORT ? parseInt(process.env.DB_PORT) : 3306,
+  database: process.env.DB_NAME || 'lms_project',
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || 'Prasad@2006',
   waitForConnections: true,
   connectionLimit: 10,
 });
@@ -120,11 +120,12 @@ app.post('/api/auth/register', async (req, res) => {
       return res.status(409).json({ message: 'Username already exists.' });
     }
     const userRole = (role || 'student').toUpperCase();
-    await pool.query(
+    const [result] = await pool.query(
       'INSERT INTO user (username, password, name, role) VALUES (?, ?, ?, ?)',
       [username, password, name, userRole]
     );
-    return res.json({ message: 'Registered successfully.' });
+    console.log('Registered new user ID:', result.insertId);
+    return res.json({ message: 'Registered successfully.', userId: result.insertId });
   } catch (err) {
     console.error('Register error:', err.message);
     return res.status(500).json({ message: 'Server error.' });

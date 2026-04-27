@@ -43,6 +43,7 @@ export function Login() {
       localStorage.setItem('role', data.role);
       localStorage.setItem('name', data.name);
       localStorage.setItem('userId', String(data.userId));
+      localStorage.setItem('username', formData.email);
 
       if (data.role === 'ADMIN') {
         navigate('/admin');

@@ -2,6 +2,9 @@ import { GlassCard } from '../../components/GlassCard';
 import { User, Mail, Lock, Bell, Save } from 'lucide-react';
 
 export function AdminSettings() {
+  const fullName = localStorage.getItem('name') || 'Admin';
+  const email = localStorage.getItem('username') || '';
+
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
@@ -21,7 +24,7 @@ export function AdminSettings() {
               </label>
               <input
                 type="text"
-                defaultValue="Dr. Sarah Johnson"
+                defaultValue={fullName}
                 className="w-full px-4 py-3 rounded-xl bg-white/50 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               />
             </div>
@@ -33,7 +36,7 @@ export function AdminSettings() {
               </label>
               <input
                 type="email"
-                defaultValue="sarah.johnson@university.edu"
+                defaultValue={email}
                 className="w-full px-4 py-3 rounded-xl bg-white/50 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               />
             </div>

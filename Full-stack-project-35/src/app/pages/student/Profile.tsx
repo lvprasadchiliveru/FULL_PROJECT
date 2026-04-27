@@ -2,6 +2,12 @@ import { GlassCard } from '../../components/GlassCard';
 import { User, Mail, Phone, GraduationCap, Save, Camera } from 'lucide-react';
 
 export function StudentProfile() {
+  const fullName = localStorage.getItem('name') || 'Student';
+  const email = localStorage.getItem('username') || localStorage.getItem('email') || '';
+  const nameParts = fullName.split(' ');
+  const firstName = nameParts[0] || '';
+  const lastName = nameParts.slice(1).join(' ') || '';
+  const initials = (firstName[0] || '') + (lastName[0] || '');
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
@@ -15,13 +21,13 @@ export function StudentProfile() {
           <div className="text-center">
             <div className="relative inline-block mb-4">
               <div className="w-32 h-32 rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white text-4xl mx-auto">
-                AM
+                {initials.toUpperCase()}
               </div>
               <button className="absolute bottom-0 right-0 w-10 h-10 bg-white rounded-full flex items-center justify-center text-blue-600 shadow-lg hover:shadow-xl transition-all">
                 <Camera size={18} />
               </button>
             </div>
-            <h3 className="text-blue-900 mb-1">Alex Martinez</h3>
+            <h3 className="text-blue-900 mb-1">{fullName}</h3>
             <p className="text-blue-600 mb-4">Student ID: STU-2024-001</p>
             
             <div className="space-y-2 text-left">
@@ -53,7 +59,7 @@ export function StudentProfile() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="Alex"
+                  defaultValue={firstName}
                   className="w-full px-4 py-3 rounded-xl bg-white/50 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                 />
               </div>
@@ -65,7 +71,7 @@ export function StudentProfile() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="Martinez"
+                  defaultValue={lastName}
                   className="w-full px-4 py-3 rounded-xl bg-white/50 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                 />
               </div>
@@ -78,7 +84,7 @@ export function StudentProfile() {
               </label>
               <input
                 type="email"
-                defaultValue="alex.martinez@university.edu"
+                defaultValue={email}
                 className="w-full px-4 py-3 rounded-xl bg-white/50 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               />
             </div>

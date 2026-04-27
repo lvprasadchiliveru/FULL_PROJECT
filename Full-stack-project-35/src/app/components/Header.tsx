@@ -7,8 +7,11 @@ interface HeaderProps {
   role?: string;
 }
 
-export function Header({ title, userName = 'John Doe', role = 'Teacher' }: HeaderProps) {
+export function Header({ title, userName, role }: HeaderProps) {
+  const displayName = userName ?? localStorage.getItem('name') ?? 'User';
+  const displayRole = role ?? localStorage.getItem('role') ?? 'Role';
   const [showNotifications, setShowNotifications] = useState(false);
+
 
   return (
     <div className="glass-header h-16 fixed top-0 right-0 left-64 flex items-center justify-between px-8 z-10">
@@ -55,8 +58,8 @@ export function Header({ title, userName = 'John Doe', role = 'Teacher' }: Heade
         {/* User Profile */}
         <div className="flex items-center gap-3 pl-4 border-l border-white/30">
           <div className="text-right">
-            <p className="text-sm text-blue-900">{userName}</p>
-            <p className="text-xs text-blue-600">{role}</p>
+            <p className="text-sm text-blue-900">{displayName}</p>
+            <p className="text-xs text-blue-600">{displayRole}</p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white">
             <User size={20} />

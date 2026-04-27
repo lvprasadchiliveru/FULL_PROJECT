@@ -47,6 +47,10 @@ export function Sidebar({ role }: SidebarProps) {
   const menuItems = role === 'admin' ? adminMenuItems : studentMenuItems;
 
   const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
+    localStorage.removeItem('name');
+    localStorage.removeItem('userId');
     navigate('/');
   };
 

@@ -23,6 +23,9 @@ public class AdminController {
     @Autowired
     private SubmissionService submissionService;
 
+    @Autowired
+    private TaskService taskService;
+
     @PostMapping("/projects")
     public ResponseEntity<Project> createProject(@RequestBody Project project, @RequestParam String teacherUsername) {
         return ResponseEntity.ok(projectService.createProject(project, teacherUsername));
@@ -36,6 +39,11 @@ public class AdminController {
     @PostMapping("/groups")
     public ResponseEntity<ProjectGroup> createGroup(@RequestParam Long projectId, @RequestParam String groupName, @RequestBody Set<Long> studentIds) {
         return ResponseEntity.ok(groupService.createGroup(projectId, groupName, studentIds));
+    }
+
+    @PostMapping("/tasks")
+    public ResponseEntity<Task> assignTask(@RequestBody Task task) {
+        return ResponseEntity.ok(taskService.saveTask(task));
     }
 
     @GetMapping("/submissions")

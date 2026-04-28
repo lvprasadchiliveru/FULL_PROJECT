@@ -26,7 +26,9 @@ public class SubmissionService {
         submission.setGroup(group);
         submission.setSubmissionContentUrl(url);
         submission.setStudentNote(note);
-        submission.setSubmittedAt(java.time.LocalDateTime.now());
+        if (submission.getSubmittedAt() == null) {
+            submission.setSubmittedAt(java.time.LocalDateTime.now());
+        }
 
         group.setStatus("SUBMITTED");
         groupRepository.save(group);

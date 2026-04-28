@@ -32,7 +32,7 @@ public class Submission {
         public SubmissionBuilder grade(Integer grade) { this.grade = grade; return this; }
         public Submission build() { return new Submission(null, group, submissionContentUrl, studentNote, feedback, grade, null, null); }
     }
-    @PrePersist protected void onSubmission() { submittedAt = LocalDateTime.now(); }
+    @PrePersist protected void onSubmission() { if (submittedAt == null) submittedAt = LocalDateTime.now(); }
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public ProjectGroup getGroup() { return group; }

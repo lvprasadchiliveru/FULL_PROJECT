@@ -22,12 +22,10 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody AuthRequest authRequest) {
         Optional<User> userOpt = userService.findByUsername(authRequest.getUsername());
-        
         if (userOpt.isPresent() && userOpt.get().getPassword().equals(authRequest.getPassword())) {
             User user = userOpt.get();
             return ResponseEntity.ok(new AuthResponse("dummy-jwt-token", user.getRole().name(), user.getName()));
         }
-        
         return ResponseEntity.status(401).body("Invalid credentials");
     }
 
@@ -36,14 +34,18 @@ public class AuthController {
         if (userService.existsByUsername(registerRequest.getUsername())) {
             return ResponseEntity.badRequest().body("Username already exists");
         }
-
+        User.Role role;
+        try {
+            role = User.Role.valueOf(registerRequest.getRole().toUpperCase());
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body("Invalid role. Must be ADMIN, TEACHER, or STUDENT");
+        }
         User user = User.builder()
                 .username(registerRequest.getUsername())
                 .password(registerRequest.getPassword())
                 .name(registerRequest.getName())
-                .role(User.Role.valueOf(registerRequest.getRole().toUpperCase()))
+                .role(role)
                 .build();
-
         userService.saveUser(user);
         return ResponseEntity.ok("User registered successfully");
     }
